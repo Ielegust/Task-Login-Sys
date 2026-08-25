@@ -1,17 +1,17 @@
-import customtkinter as ctk
+from Main_Page_GUI import App
 
+def Janela_Label():
+    Task_Sent = app.EntryTask.get()
 
-class App(ctk.CTk):
-    def __init__(self):
-        super().__init__()
-        self.title("Tasks")
-        self.geometry("600x400")
+    if Task_Sent != "":
+        Already_Tasks = app.LabelJanela.cget("text")
 
+        app.LabelJanela.configure(text=f"{Already_Tasks}\n-{Task_Sent}")
 
-        self.Titler = ctk.CTkLabel(self, text="DASHBOARD", width = 100)
-        self.Titler.place(relx = 0.5, rely = 0.1, anchor = 'center')
+        app.EntryTask.delete(0, "end")       
 
 
 if __name__ == "__main__":
     app = App()
+    app.EntryButton.configure(command=Janela_Label)
     app.mainloop()
