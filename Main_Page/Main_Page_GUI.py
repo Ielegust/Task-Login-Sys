@@ -1,11 +1,11 @@
 import customtkinter as ctk
 
 
-class App(ctk.CTk):
-    def __init__(self):
-        super().__init__()
-        self.title("Tasks")
-        self.geometry("600x400")
+class MainPage(ctk.CTkFrame):
+    def __init__(self, master):
+        super().__init__(master)
+
+        self.pack(fill="both", expand=True)
 
         #Configura 3 colunas no Grid
         self.grid_columnconfigure(0, weight = 1)

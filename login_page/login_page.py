@@ -1,15 +1,15 @@
 from login_page_GUI import App
 from Credentials import LIST
 
-def Login(User_Name, User_Password):
+def login(User_Name, User_Password):
     List_Names, List_Passwords = LIST()
 
-    if User_Name in List_Names and User_Password in List_Passwords:
-        print("logou")
-    else:
-        print("credenciais nao encontradas")
+    for name, password in zip(List_Names, List_Passwords):
+        if User_Name == name and User_Password == password:
+            return True
 
+    return False
 
 if __name__ == "__main__":
-    app = App(Login)
+    app = App(login)
     app.mainloop()
